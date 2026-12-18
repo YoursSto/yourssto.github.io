@@ -59,7 +59,7 @@ body{
 
 
 
-@keyframes gradient {
+/* @keyframes gradient {
 	0% {
 		background-position: 0% 50%;
 	}
@@ -69,7 +69,8 @@ body{
 	100% {
 		background-position: 0% 50%;
 	}
-}
+} */
+
 
 h1,h2, h3{
     text-align: center;
@@ -97,7 +98,10 @@ a, a:visited{
 
 a:hover{
     /* text-shadow: 0 0 10px #e8d4cd, 0 0 20px #e8d4cd, 0 0 30px #e8d4cd; */
-    text-shadow: 0 0 10px #e8d4cd,0 0 30px #e8d4cd;
+    color: white;
+    /* font-weight: bold; */
+    text-shadow: 0 0 10px #e9c5b967 /*0 0 30px #e8d4cd;*/
+    
 }
 
 hr{
@@ -212,6 +216,61 @@ body:hover .butterfly-glyph--glow { opacity: 0.7; }
 
 
 
+@property --wave-size {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.butterfly-glyph--wave {
+  opacity: 0;
+  filter: drop-shadow(0 0 15px rgba(232, 212, 205, 0.65));
+  -webkit-mask-image: radial-gradient(
+    circle var(--wave-size) at 50% 50%,
+    rgba(0, 0, 0, 1)    0%,
+    rgba(0, 0, 0, 0.75) 35%,
+    rgba(0, 0, 0, 0.35) 65%,
+    rgba(0, 0, 0, 0.08) 88%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle var(--wave-size) at 50% 50%,
+    rgba(0, 0, 0, 1)    0%,
+    rgba(0, 0, 0, 0.75) 35%,
+    rgba(0, 0, 0, 0.35) 65%,
+    rgba(0, 0, 0, 0.08) 88%,
+    transparent 100%
+  );
+}
+
+.butterfly-bg.is-illuminating .butterfly-glyph--wave {
+  animation: butterfly-wave 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes butterfly-wave {
+  0% {
+    --wave-size: 0;
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  10% {
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  55% {
+    --wave-size: 70vmax;
+    opacity: 1;
+    animation-timing-function: linear;      /* fade starts here, linear */
+  }
+  100% {
+    --wave-size: 110vmax;
+    opacity: 0;
+  }
+}
+
+#pdp, .pdp { cursor: pointer; }
+
+
 
 ul{
     list-style-type: none;
@@ -228,10 +287,12 @@ ul{
 svg{
   width: 1.15em;
   height: fit-content;
+  /* background: #1e1f27; */
 }
 
 svg:hover {
-  filter: drop-shadow(0 0 10px #e8d4cd) drop-shadow(0 0 20px #e8d4cd) drop-shadow(0 0 30px #e8d4cd);
+  /* background:none; */
+  filter: brightness(100) saturate(100%) drop-shadow(0 0 10px #e9c5b967) ;
 }
 
 
@@ -255,6 +316,12 @@ div{
   align-items: center;
   text-align: center;
   margin: 0 1%;
+}
+
+
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1000 !important;
 }
 
 .content{
@@ -380,9 +447,9 @@ div{
   background: linear-gradient(
     120deg,
     transparent 0%,
-    rgba(232, 212, 205, 0.15) 85%,
-    rgba(232, 212, 205, 0.25) 90%,
-    rgba(232, 212, 205, 0.15) 95%,
+    rgba(232, 212, 205, 0.05) 85%,
+    rgba(232, 212, 205, 0.09) 90%,
+    rgba(232, 212, 205, 0.05) 95%,
     transparent 100%
   );
   opacity: 0;
@@ -783,6 +850,10 @@ button {
     overflow: auto;
   }
 
+  .card.tag{
+    width: auto;
+  }
+  
   footer{
     width: 102vw;
   }

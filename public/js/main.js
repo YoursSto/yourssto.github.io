@@ -5,17 +5,21 @@
     function init() {
       const base = document.querySelector(".butterfly-glyph--base");
       const glow = document.querySelector(".butterfly-glyph--glow");
-      if (!base || !glow) {
-        return;
-      }
+      if (!base || !glow) return;
       if (!glow.textContent.trim()) {
         glow.textContent = base.textContent;
       }
-      let tx = window.innerWidth / 2;
-      let ty = window.innerHeight / 2;
-      let cx = tx;
-      let cy = ty;
+      const wave = document.querySelector(".butterfly-glyph--wave");
+      if (wave && !wave.textContent.trim()) {
+        wave.textContent = base.textContent;
+      }
+      let tx = -9999, ty = -9999;
+      let cx = -9999, cy = -9999;
       document.addEventListener("pointermove", (e) => {
+        if (cx === -9999) {
+          cx = e.clientX;
+          cy = e.clientY;
+        }
         tx = e.clientX;
         ty = e.clientY;
       }, { passive: true });
@@ -29,6 +33,23 @@
         requestAnimationFrame(tick);
       }
       tick();
+      const bg = document.querySelector(".butterfly-bg");
+      const pdp = document.querySelector(".pdp");
+      if (bg && pdp) {
+        console.log("[butterfly] pdp found, wave armed");
+        pdp.addEventListener("click", () => {
+          bg.classList.remove("is-illuminating");
+          void bg.offsetWidth;
+          bg.classList.add("is-illuminating");
+        });
+        bg.addEventListener("animationend", (e) => {
+          if (e.animationName === "butterfly-wave") {
+            bg.classList.remove("is-illuminating");
+          }
+        });
+      } else {
+        console.warn("[butterfly] pdp not found", { bg, pdp });
+      }
       console.log("[butterfly] ready");
     }
     if (document.readyState === "loading") {
